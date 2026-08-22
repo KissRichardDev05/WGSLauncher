@@ -15,7 +15,7 @@
     {
         "Entry"
         {
-        "MsmKey" = "8:_734ABC12D3EA488BB9444F0844294841"
+        "MsmKey" = "8:_D64F70D0B8F04C5BA136599A7F7B072B"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -37,6 +37,14 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+            }
         }
         "Release"
         {
@@ -53,6 +61,22 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                }
+            }
         }
     }
     "Deployable"
@@ -70,6 +94,16 @@
         {
             "LaunchCondition"
             {
+                "{A06ECF26-33A3-4562-8140-9B0E340D4F24}:_8837086D462446848F18CEF5D8882757"
+                {
+                "Name" = "8:.NET Core"
+                "Message" = "8:[VSDNETCOREMSG]"
+                "AllowLaterVersions" = "11:FALSE"
+                "InstallUrl" = "8:https://dotnet.microsoft.com/download/dotnet-core/[NetCoreVerMajorDotMinor]"
+                "IsNETCore" = "11:TRUE"
+                "Architecture" = "2:0"
+                "Runtime" = "2:0"
+                }
             }
         }
         "File"
@@ -131,7 +165,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:WGS Launcher Install"
         "ProductCode" = "8:{E78A76EB-A478-4A34-9DFF-0900DD14B68C}"
-        "PackageCode" = "8:{EB74A0ED-00FC-4BCB-B037-306FADA5846D}"
+        "PackageCode" = "8:{4E3FCAE3-9C27-4201-BF05-DABDFEE1A79E}"
         "UpgradeCode" = "8:{F49F6858-1CD9-4ED7-91A0-882BF35F658C}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
@@ -650,7 +684,7 @@
         }
         "ProjectOutput"
         {
-            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_734ABC12D3EA488BB9444F0844294841"
+            "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_D64F70D0B8F04C5BA136599A7F7B072B"
             {
             "SourcePath" = "8:..\\WorkLauncher\\obj\\Release\\net8.0-windows\\apphost.exe"
             "TargetName" = "8:"

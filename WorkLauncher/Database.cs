@@ -11,7 +11,7 @@ namespace WorkLauncher
 {
     class Database
     {
-        public static string ConnectStr = "Server=mysql8.srkhost.eu;port=3306;Database=s85686_workmtav2;Uid=u85686_zf4KNiwdrl;Pwd=uTuvo8f1s9DqxvANrkxE5tPv;";
+        public static string ConnectStr = "Server=mysql8.srkhost.eu;port=3306;Database=s91610_workmtadev;Uid=u91610_puYMncNOlv;Pwd=vxvR5xdqduEB1efKFKQd5uV8;";
         public static bool Connect()
         {
             bool ret = false;
@@ -50,8 +50,7 @@ namespace WorkLauncher
                                     reader.GetInt32("id"),
                                     reader.GetString("script"),
                                     reader.GetString("leiras"),
-                                    reader.GetString("developer"),
-                                    reader.GetDateTime("datum")
+                                    reader.GetString("developer")
                                 );
                                 changelogList.Add(changelogEntry);
                             }

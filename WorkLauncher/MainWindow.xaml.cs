@@ -26,10 +26,10 @@ namespace WorkLauncher
     {
 
 
-        string serverIp = "212.73.137.3";
-        string serverPort = "22184";
+        string serverIp = "212.73.137.7";
+        string serverPort = "22017";
         // ÚJ: Eltároljuk a szerver jelszavát
-        string serverPassword = "nf2025dev";
+        string serverPassword = "WGSDEV2026";
         public MainWindow()
         {
             InitializeComponent();
@@ -67,6 +67,7 @@ namespace WorkLauncher
 
                 Debug.WriteLine($"Sikeres lekérés: {serverData.ServerName}");
                 Debug.WriteLine($"Játékosok: {serverData.PlayerCount}/{serverData.MaxPlayers}");
+                Debug.WriteLine(serverData);
 
                 this.Title = $"{serverData.ServerName} | {serverData.PlayerCount}/{serverData.MaxPlayers}";
 
@@ -119,10 +120,7 @@ namespace WorkLauncher
             
         }
 
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-            AboutPage.Visibility = Visibility.Hidden;
-        }
+
 
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -130,22 +128,20 @@ namespace WorkLauncher
             this.Close();
         }
 
-        private void BackAboutButton_Click(object sender, RoutedEventArgs e)
-        {
-            AboutPage.Visibility = Visibility.Visible;
-            
-        }
+
 
         private void Keszitok_Click(object sender, RoutedEventArgs e)
         {
+            Uri imageUri = new Uri("pack://application:,,,/Images/keszitok.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
+            //this.Background = new ImageBrush(new BitmapImage(new Uri("pack://application:,,,/Resources/Images/Backgrounds/Background_2.png")));
             AboutPage.Visibility = Visibility.Visible;
             if (DiscordPanel.Visibility == Visibility.Visible) { DiscordPanel.Visibility = Visibility.Hidden; }
             if (UpdatePanel.Visibility == Visibility.Visible) { UpdatePanel.Visibility = Visibility.Hidden; }
         }
-        private void BackAboutButton_Click_1(object sender, RoutedEventArgs e)
-        {
-            AboutPage.Visibility = Visibility.Hidden;
-        }
+
         private void ConnectDCLabel_Click(object sender, RoutedEventArgs e)
         {
             string url = "https://discord.gg/pFQcTzMRx2";
@@ -154,6 +150,10 @@ namespace WorkLauncher
 
         private void DiscordMenu_Click(object sender, RoutedEventArgs e)
         {
+            Uri imageUri = new Uri("pack://application:,,,/Images/Discord.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
             if (AboutPage.Visibility == Visibility.Visible) { AboutPage.Visibility = Visibility.Hidden; }
             if (UpdatePanel.Visibility == Visibility.Visible) { UpdatePanel.Visibility = Visibility.Hidden; }
             DiscordPanel.Visibility = Visibility.Visible;
@@ -161,11 +161,19 @@ namespace WorkLauncher
 
         private void BackDiscordButton_Click(object sender, RoutedEventArgs e)
         {
+            Uri imageUri = new Uri("pack://application:,,,/Images/hatter.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
             DiscordPanel.Visibility = Visibility.Hidden;
         }
 
         private void UpdateMenu_Click(object sender, RoutedEventArgs e)
         {
+            Uri imageUri = new Uri("pack://application:,,,/Images/update.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
             UpdatePanel.Visibility = Visibility.Visible;
             if (AboutPage.Visibility == Visibility.Visible) { AboutPage.Visibility = Visibility.Hidden; }
             if (DiscordPanel.Visibility == Visibility.Visible) { DiscordPanel.Visibility = Visibility.Hidden; }
@@ -187,7 +195,24 @@ namespace WorkLauncher
 
         private void BackpdatePanel_Click(object sender, RoutedEventArgs e)
         {
+            Uri imageUri = new Uri("pack://application:,,,/Images/hatter.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
             UpdatePanel.Visibility = Visibility.Hidden;
+        }
+
+        private void Kezdolap_Click(object sender, RoutedEventArgs e)
+        {
+            List<StackPanel> panels = new List<StackPanel> { AboutPage, DiscordPanel, UpdatePanel };
+            foreach (var item in panels)
+            {
+                if (item.Visibility == Visibility.Visible) { item.Visibility = Visibility.Hidden; }
+            }
+            Uri imageUri = new Uri("pack://application:,,,/Images/hatter.png", UriKind.Absolute);
+
+            // Beállítjuk a Grid háttérképét:
+            MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
         }
     }
 
