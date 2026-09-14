@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace WorkLauncher
 {
-    class Changelog
+    public class Changelog
     {
         public int id { get; set; }
         public string script { get; set; }

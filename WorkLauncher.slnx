@@ -1,6 +1,4 @@
 <Solution>
-  <Project Path="WGS Launcher Install/WGS Launcher Install.vdproj" Type="Installer">
-    <Build />
-  </Project>
+  <Project Path="WGS Launcher/WGS Launcher.vdproj" Type="Installer" />
   <Project Path="WorkLauncher/WorkLauncher.csproj" />
 </Solution>

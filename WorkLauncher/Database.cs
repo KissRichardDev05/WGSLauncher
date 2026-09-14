@@ -1,11 +1,13 @@
-﻿using System;
+﻿using MySql.Data;
+using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-using MySql.Data;
-using MySql.Data.MySqlClient;
 
 namespace WorkLauncher
 {
@@ -39,7 +41,10 @@ namespace WorkLauncher
                 using (var conn = new MySqlConnection(ConnectStr))
                 {
                     conn.Open();
-                    string query = "SELECT * FROM changelog";
+
+                    // Rendezzük ID szerint csökkenőbe (legújabb legfelül)
+                    string query = "SELECT * FROM changelog ORDER BY id DESC";
+
                     using (var cmd = new MySqlCommand(query, conn))
                     {
                         using (var reader = cmd.ExecuteReader())

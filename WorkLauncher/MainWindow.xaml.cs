@@ -24,8 +24,6 @@ namespace WorkLauncher
     /// </summary>
     public partial class MainWindow : Window
     {
-
-
         string serverIp = "212.73.137.7";
         string serverPort = "22017";
         // ÚJ: Eltároljuk a szerver jelszavát
@@ -175,22 +173,31 @@ namespace WorkLauncher
             // Beállítjuk a Grid háttérképét:
             MainGrid.Background = new ImageBrush(new BitmapImage(imageUri));
             UpdatePanel.Visibility = Visibility.Visible;
+
             if (AboutPage.Visibility == Visibility.Visible) { AboutPage.Visibility = Visibility.Hidden; }
             if (DiscordPanel.Visibility == Visibility.Visible) { DiscordPanel.Visibility = Visibility.Hidden; }
 
-
+            // Adatok lekérése
+            ChangelogsDGrid.ItemsSource = null; // Először null-ra állítjuk, hogy biztosan frissüljön a DataGrid
             List<Changelog> changelogs = Database.GetChangelog();
-            if (changelogs.Count > 0)
+            changelogs = changelogs.OrderBy(c => c.id).ToList(); // Rendezés csökkenő sorrendbe az id alapján
+
+            if (changelogs != null && changelogs.Count > 0)
             {
                 UpdateLbl.Content = $"Frissítések: ({changelogs.Count}) db frissítés elérhető";
+
+                // Előbb null-ra állítjuk, majd hozzárendeljük, hogy a WPF biztosan frissítse a táblát
+                ChangelogsDGrid.ItemsSource = null;
                 ChangelogsDGrid.ItemsSource = changelogs;
+
+                // Láthatóvá tesszük a DataGrid-et
+                ChangelogsDGrid.Visibility = Visibility.Visible;
             }
             else
             {
                 UpdateLbl.Content = "Frissítések: Nincsenek elérhető frissítések";
                 ChangelogsDGrid.Visibility = Visibility.Hidden;
             }
-
         }
 
         private void BackpdatePanel_Click(object sender, RoutedEventArgs e)

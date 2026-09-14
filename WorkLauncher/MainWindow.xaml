@@ -59,19 +59,74 @@
             </Grid>
         </StackPanel>
         <StackPanel x:Name="UpdatePanel" 
-                    Visibility="Hidden"
-                    Grid.ColumnSpan="3" 
-                    Grid.RowSpan="3">
-            <Grid Height="427">
+            Visibility="Hidden"
+            Grid.ColumnSpan="3" 
+            Grid.RowSpan="3"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+
+            <Grid Width="680">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
-                <Label x:Name="UpdateLbl" Content="Frissítési információk:" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" Margin="0,53,0,0"/>
-                <DataGrid x:Name="ChangelogsDGrid" Margin="0,87,0,106" Grid.RowSpan="3" />
-                
+
+                <!-- Címke -->
+                <Label x:Name="UpdateLbl" 
+               Grid.Row="0"
+               Content="Frissítési információk:" 
+               FontSize="16" 
+               FontWeight="Bold"
+               HorizontalAlignment="Left" 
+               Foreground="#00D2FF" 
+               Margin="10,0,0,8"/>
+
+                <!-- Kompakt méretű kártya keret -->
+                <Border Grid.Row="1" 
+                Background="#0B1120" 
+                CornerRadius="8" 
+                Padding="8" 
+                BorderBrush="#1E293B"
+                BorderThickness="1">
+
+                    <DataGrid x:Name="ChangelogsDGrid" 
+                      Style="{StaticResource ModernUpdateTable}"
+                      MaxHeight="260"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <DataGrid.Columns>
+
+                            <!-- ID oszlop -->
+                            <DataGridTextColumn Header="#" 
+                                        Binding="{Binding id}" 
+                                        Width="40"/>
+
+                            <!-- Script / Modul oszlop (Badge) -->
+                            <DataGridTemplateColumn Header="SCRIPT / MODUL" Width="130">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="#0284C7" CornerRadius="3" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding script}" 
+                                               Foreground="White" 
+                                               FontSize="10" 
+                                               FontWeight="Bold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <!-- Leírás oszlop -->
+                            <DataGridTextColumn Header="LEÍRÁS" 
+                                        Binding="{Binding leiras}" 
+                                        Width="*"/>
+
+                            <!-- Fejlesztő oszlop -->
+                            <DataGridTextColumn Header="FEJLESZTŐ" 
+                                        Binding="{Binding developer}" 
+                                        Width="100"/>
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
             </Grid>
         </StackPanel>
         <StackPanel x:Name="DiscordPanel" Grid.Row="1" Grid.Column="1" Visibility="Hidden">
