@@ -11,7 +11,7 @@
 ## -> Hogyha a .exe telepítő nem működik, akkor a .msi telepítőt próbáld meg!
 
 ## Change log
-# 1.1-as verzió:
+# 1.1-es verzió:
 ### Új funkciók:
 - Bekerült a Discord szerverhez való csatlakozás
 - Bekerült a készítők panel
@@ -21,8 +21,8 @@
 # 1.2-es verzió:
 - Update menüpontnak mostmár van implementált funkciója: Adatbázisból kérdezi le a frissítéseket, majd jeleníti meg azokat egy táblázatban.
 
-#1.3-as verzió:
-###Új funkciók:
+# 1.3-as verzió:
+### Új funkciók:
 - Mostmár nem a DEV szerverre csatlakoztat a launcher
 - Az ablak mostmár nem azt írja, hogy "MainWindow", hanem, hogy "WorkLauncher V1.3"
 ### --- Egyéb hiba esetén keress fel DC-n **wolfy9058**
